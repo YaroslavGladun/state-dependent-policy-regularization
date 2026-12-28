@@ -1,0 +1,26 @@
+# Aux-only training on the frozen full-task depth student (tcp_student_aux.py), for the robot's seat-down ending.
+name: tcp_student_full_v1_aux_v2
+student: outputs/tcp_student_full_v1/best.pt
+seed: 61001
+physics_seed: 62001
+device: cuda
+threads: 2
+training:
+  num_envs: 64
+  steps: 2700          # ~3 full horizons per row
+  noise_std: 0.05
+  noise_fraction: 0.5
+  lr: 0.001
+  epochs: 30
+  batch: 4096
+validation:
+  num_envs: 32
+  steps: 1800
+  seed: 63001
+  physics_seed: 64001
+hydra:
+  job:
+    chdir: false
+  output_subdir: null
+  run:
+    dir: .

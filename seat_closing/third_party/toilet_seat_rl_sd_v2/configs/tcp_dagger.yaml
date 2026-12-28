@@ -1,0 +1,26 @@
+defaults:
+  - tcp_push
+  - _self_
+name: tcp_dagger_seed${seed}
+checkpoint: null
+initial_replay: null
+expert: symmetric
+adapter:
+  nullspace_action: true
+dagger:
+  num_envs: 64
+  eval_envs: 64
+  hidden: 256
+  # Contact curriculum only. Full raised-start runs must use900 (60s).
+  # Standalone validation/final evaluation always retains the fixed benchmark60s.
+  horizon_steps: 300
+  rounds: 12
+  betas: [1.0, 0.8, 0.5, 0.2, 0.0]
+  capacity: 300000
+  save_replay: true
+  learning_rate: 0.0003
+  updates: 500
+  batch_size: 1024
+script:
+  soft_null: 0.05
+  close_deg: 0.5

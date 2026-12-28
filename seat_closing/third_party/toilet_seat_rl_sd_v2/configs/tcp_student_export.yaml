@@ -1,0 +1,9 @@
+name: tcp_student
+checkpoint: null
+threads: 2
+hydra:
+  job:
+    chdir: false
+  output_subdir: null
+  run:
+    dir: .

@@ -1,0 +1,230 @@
+{
+  "from_version": "1.1",
+  "to_version": "1.2",
+  "timing": "After all 101 jobs and 72 primary evaluations of v1.1; triggered by initial-state pairing audit failure. Prior test outcomes were visible and are retained. This is not a pre-test amendment.",
+  "diagnosis": {
+    "maximum_initial_difference": 1.0,
+    "only_component_above_declared_tolerance": "state index 18, is_grasped",
+    "development_reproduction": "pilots/reset_contact_v1_2/pre_fix_reproduction.json",
+    "physical_evidence": "8/8 reset states retained grasp=1 despite qpos fingers=.04 and TCP-cube distance >.16m",
+    "cause": "GPU contact cache from previous episode is exposed before first physics step after reset"
+  },
+  "correction": "For standard PickCube-v1 only, is_grasped is set false when elapsed_steps==0 to remove stale GPU contacts from the prior episode. Same correction in returned state/depth observations and state_from_env; no physics step or change to dynamics, rewards, reset distribution or horizon.",
+  "scope": "Regenerate all 4096 demonstrations; repeat all 27 primary training runs and 72 evaluations across seeds17,29,43. No selective exclusion of seeds or checkpoints. Archived v1.1 is excluded from corrected-series inference, but retained in full with costs.",
+  "unchanged_fields": [
+    "primary_pipeline_scope",
+    "distillation_rollout",
+    "distillation_updates_per_iteration",
+    "source_time_sampling",
+    "horizon",
+    "depth_distillation_iterations",
+    "seeds",
+    "ppo_anchor_coefficient",
+    "development_batch_seeds",
+    "maximum_suite_hours",
+    "source_expert_selection",
+    "source_expert_selected_steps",
+    "primary_endpoint",
+    "direct_depth_bc_updates",
+    "source_behavior_noise",
+    "source_expert_actual_pilot_steps",
+    "source_demonstrations",
+    "preflight_selection",
+    "dit_encoder_initialization",
+    "ppo_steps",
+    "initial_state_pairing_absolute_tolerance",
+    "ppo_kl_guard",
+    "pilot_seed",
+    "source_expert_seed",
+    "sensor_conditions",
+    "checkpoint_selection",
+    "distillation_envs",
+    "image_size",
+    "test_envs_per_batch",
+    "secondary_endpoint",
+    "dit_updates",
+    "source_expert_initial_planned_steps",
+    "note",
+    "test_batch_seeds",
+    "benchmark",
+    "minimum_free_disk_gib",
+    "state_distillation_iterations"
+  ],
+  "unchanged_source_checkpoint_sha256": "07944110863ff12bcab7bee89866518c1698e50c6dfe01cd7c69344feb823bb7",
+  "archive": "archive/protocol_1_1_contact_cache",
+  "validation": "pilots/reset_contact_v1_2/complete.json",
+  "auxiliary_source_scope": "Original auxiliary source expert training is retained unchanged, including its prior observation behavior, as the fixed shared demonstration supplier. It is not a primary method under comparison. Generated labels now use the corrected initial state.",
+  "technical_supervisor_change": "Set status summary_failed_requires_review if final audit raises, rather than leaving stale running status.",
+  "old_series_compute": {
+    "process_wall_seconds": 17310.64984695171,
+    "demonstration_env_steps": 208000,
+    "primary_training": [
+      {
+        "run": "runs/seed_17/depth_bc",
+        "env_steps": 819200,
+        "updates": 16000,
+        "wall_seconds": 751.8507907760795
+      },
+      {
+        "run": "runs/seed_17/depth_dagger",
+        "env_steps": 819200,
+        "updates": 16000,
+        "wall_seconds": 768.6388377440162
+      },
+      {
+        "run": "runs/seed_17/depth_no_ppo",
+        "env_steps": 819200,
+        "updates": 16000,
+        "wall_seconds": 746.0473841689527
+      },
+      {
+        "run": "runs/seed_17/direct_bc",
+        "env_steps": 0,
+        "updates": 50000,
+        "wall_seconds": 1173.507028312888
+      },
+      {
+        "run": "runs/seed_17/dit",
+        "env_steps": 0,
+        "updates": 50000,
+        "wall_seconds": 333.04152608988807
+      },
+      {
+        "run": "runs/seed_17/ppo_anchor",
+        "env_steps": 5120000,
+        "updates": null,
+        "wall_seconds": 317.1824800209142
+      },
+      {
+        "run": "runs/seed_17/ppo_no_anchor",
+        "env_steps": 5120000,
+        "updates": null,
+        "wall_seconds": 320.7747666200157
+      },
+      {
+        "run": "runs/seed_17/ppo_scratch",
+        "env_steps": 5120000,
+        "updates": null,
+        "wall_seconds": 334.2768491359893
+      },
+      {
+        "run": "runs/seed_17/state_distill",
+        "env_steps": 614400,
+        "updates": 12000,
+        "wall_seconds": 367.3894425830804
+      },
+      {
+        "run": "runs/seed_29/depth_bc",
+        "env_steps": 819200,
+        "updates": 16000,
+        "wall_seconds": 759.0797010790557
+      },
+      {
+        "run": "runs/seed_29/depth_dagger",
+        "env_steps": 819200,
+        "updates": 16000,
+        "wall_seconds": 764.8377275969833
+      },
+      {
+        "run": "runs/seed_29/depth_no_ppo",
+        "env_steps": 819200,
+        "updates": 16000,
+        "wall_seconds": 744.5697148018517
+      },
+      {
+        "run": "runs/seed_29/direct_bc",
+        "env_steps": 0,
+        "updates": 50000,
+        "wall_seconds": 1170.5542691929732
+      },
+      {
+        "run": "runs/seed_29/dit",
+        "env_steps": 0,
+        "updates": 50000,
+        "wall_seconds": 332.5057927959133
+      },
+      {
+        "run": "runs/seed_29/ppo_anchor",
+        "env_steps": 5120000,
+        "updates": null,
+        "wall_seconds": 316.03266321099363
+      },
+      {
+        "run": "runs/seed_29/ppo_no_anchor",
+        "env_steps": 5120000,
+        "updates": null,
+        "wall_seconds": 319.42466865992174
+      },
+      {
+        "run": "runs/seed_29/ppo_scratch",
+        "env_steps": 5120000,
+        "updates": null,
+        "wall_seconds": 334.0585116511211
+      },
+      {
+        "run": "runs/seed_29/state_distill",
+        "env_steps": 614400,
+        "updates": 12000,
+        "wall_seconds": 362.16412140685134
+      },
+      {
+        "run": "runs/seed_43/depth_bc",
+        "env_steps": 819200,
+        "updates": 16000,
+        "wall_seconds": 755.0373640570324
+      },
+      {
+        "run": "runs/seed_43/depth_dagger",
+        "env_steps": 819200,
+        "updates": 16000,
+        "wall_seconds": 768.2799024670385
+      },
+      {
+        "run": "runs/seed_43/depth_no_ppo",
+        "env_steps": 819200,
+        "updates": 16000,
+        "wall_seconds": 739.9613886869047
+      },
+      {
+        "run": "runs/seed_43/direct_bc",
+        "env_steps": 0,
+        "updates": 50000,
+        "wall_seconds": 1170.8292000251822
+      },
+      {
+        "run": "runs/seed_43/dit",
+        "env_steps": 0,
+        "updates": 50000,
+        "wall_seconds": 332.1327726598829
+      },
+      {
+        "run": "runs/seed_43/ppo_anchor",
+        "env_steps": 5120000,
+        "updates": null,
+        "wall_seconds": 318.8020167229697
+      },
+      {
+        "run": "runs/seed_43/ppo_no_anchor",
+        "env_steps": 5120000,
+        "updates": null,
+        "wall_seconds": 319.74294641101733
+      },
+      {
+        "run": "runs/seed_43/ppo_scratch",
+        "env_steps": 5120000,
+        "updates": null,
+        "wall_seconds": 331.9814322600141
+      },
+      {
+        "run": "runs/seed_43/state_distill",
+        "env_steps": 614400,
+        "updates": 12000,
+        "wall_seconds": 360.2047561360523
+      }
+    ],
+    "test_episodes": 36864,
+    "test_env_steps": 1843200,
+    "auxiliary_source_training_repeated": false
+  },
+  "recorded_unix": 1795730223.1185334
+}

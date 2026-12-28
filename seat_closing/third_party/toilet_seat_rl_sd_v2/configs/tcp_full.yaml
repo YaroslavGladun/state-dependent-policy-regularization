@@ -1,0 +1,38 @@
+defaults:
+  - tcp_dagger
+  - _self_
+name: tcp_full_seed${seed}
+# Development training from fully raised starts. These explicit expert knobs
+# remain experimental until both free and held cohorts validate the combination.
+expert: adaptive_candidate
+env:
+  stalls: all
+  start_states: [sd_right, sd_left]
+  held_probability: 0.5
+  held_assignment: balanced
+  contact_library: null
+  contact_start_probability: 0.0
+evaluation:
+  contact_start_probability: 0.0
+dagger:
+  num_envs: 204
+  eval_envs: 204
+  horizon_steps: 900
+  rounds: 16
+  capacity: 600000
+  updates: 1000
+script:
+  contact_x_low: 0.34
+  aim_elev_deg: 80
+  aim_low_deg: 30
+  k_lim: 16
+  lim_margin: 0.5
+  fixture_clearance_weight: 4
+  blade_contact_z: -0.03
+  contact_z_schedule:
+    high_angle_deg: 70
+    low_angle_deg: 60
+    high_z: -0.01
+    low_z: -0.03
+  fall:
+    unloaded_speed: 0.12

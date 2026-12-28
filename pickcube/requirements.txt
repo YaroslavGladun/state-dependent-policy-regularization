@@ -1,0 +1,10 @@
+# Exact core environment used. Full package inventory: configs/environment.json.
+# Python 3.12; torch CUDA wheels from https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+mani-skill==3.0.1
+sapien==3.0.3
+gymnasium==1.4.0
+numpy==2.2.6
+scipy==1.18.1
+matplotlib==3.11.2
+pillow

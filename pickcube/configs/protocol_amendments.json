@@ -1,0 +1,9 @@
+{
+  "before_main_training_and_test": true,
+  "previous_manifest": "configs/frozen_manifest_v1_preflight.json",
+  "changes": [
+    "Raw initial-state hash equality was too strict: state/depth modes differ only in goal x/y and derived goal offsets by at most 8.494e-7 in a 64-env diagnostic. Preserve raw hashes and raw initial states, verify componentwise absolute difference <=1e-5 with rtol=0.",
+    "Auxiliary long PPO pilot collapsed after about 9.5M steps, with large minibatch KL. Stop that auxiliary run, retain its logs and actual cost, and select the previously preserved 5.12M source checkpoint by development performance (127/128). This selection is for demonstration generation only.",
+    "Move primary PPO KL stopping inside the minibatch loop, before applying the next update. Apply identically to every PPO condition. No primary results or checkpoints existed when this was changed."
+  ]
+}

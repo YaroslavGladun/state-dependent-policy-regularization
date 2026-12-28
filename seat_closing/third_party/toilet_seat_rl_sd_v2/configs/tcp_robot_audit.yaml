@@ -1,0 +1,22 @@
+# Robot-readiness audit (tcp_robot_audit.py): seat-down rule and tip target box of a TCP depth student, validation seeds.
+checkpoint: outputs/tcp_student_full_v1_aux_v2/student_aux.pt
+name: tcp_student_full_v1_aux_v2_v3
+episodes: 1020
+batch_size: 102
+seed: 680101
+physics_seed: 690101
+noise: v3
+post_success_steps: 60   # 4 s past the simulator success without the rule firing counts as not_fired
+device: cuda
+threads: 2
+done:            # bcr_dnn_py sd_rl defaults (done_closed, done_omega_rad_s, done_dist_m, done_steps)
+  closed: 0.9
+  omega_rad_s: 0.3
+  dist_m: 0.05
+  steps: 5
+hydra:
+  job:
+    chdir: false
+  output_subdir: null
+  run:
+    dir: .

@@ -1,0 +1,26 @@
+name: tcp_bc_push_seed${seed}
+seed: 0
+sources: [outputs/tcp_demonstrations_measured_right_probe_v1/episodes_*.pt]
+phases: [push, retreat]
+# Collector stores the expert action before this source-env nominal limiter.
+# null reproduces the original raw-command BC variant. Never multiply gain here.
+source_tip_speed_cap: 0.15
+validation_fraction: 0.2
+threads: 2
+hidden: 256
+init_logstd: -2.0
+normalization_variance_floor: 0.0001
+adapter:
+  nullspace_action: false
+  translation_step: 0.01
+  rotation_step: 0.08
+learning_rate: 0.0003
+batch_size: 1024
+max_steps: 2000
+eval_every: 100
+hydra:
+  job:
+    chdir: false
+  output_subdir: null
+  run:
+    dir: .

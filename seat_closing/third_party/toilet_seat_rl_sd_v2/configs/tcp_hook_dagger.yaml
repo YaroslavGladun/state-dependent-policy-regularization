@@ -1,0 +1,40 @@
+# State teacher by DAgger from the tooth-hook scripted expert (tcp_hook_expert.py, kind adaptive_hook): a crossbar tooth
+# hooks the seat from behind beside its side edge, the blade plane keeps the hinge axis, the hook pulls the seat closed
+# (free seats are let go 2 deg past balance). Same task, env distribution and 7-D TCP+null action as
+# tcp_dagger7_full_unified_v1, trained from scratch (round 0 is expert-only), except the user-approved (2026-11-09)
+# allowance of tool_body<->seat contact up to 20 N. Expert settings = hook_b20_d012_sk15_64 (54/64 expert-only probe).
+defaults:
+  - tcp_full
+  - _self_
+name: tcp_hook_dagger_v1
+seed: 91001
+expert: adaptive_hook
+env:
+  physics_seed: 92001
+  tool_body_seat_force_limit: 20.0
+evaluation:
+  seed: 93001
+  physics_seed: 94001
+dagger:
+  num_envs: 128      # the GPU is shared (another project's llama-server holds ~18 GB)
+  eval_envs: 128
+  rounds: 24
+  capacity: 2000000  # v9: the 600k FIFO evicted the expert-driven rounds and v8 collapsed right after it filled
+script:
+  contact_z_schedule: null       # the hook expert places the inner tooth itself
+  hook_elev_high_deg: 20
+  hook_elev_low_deg: 45
+  hook_skew_deg: 15
+  hook_depth: 0.012
+  hook_keep: 0.1
+  hook_free_deg: 60
+  # v8: no early release (it fires only below balance - 200 deg, i.e. never). In tcp_hook_dagger_v7 the one-time release
+  # latch plus the fall detector's recovery timers gave held seats escape and pull labels on the same observed states
+  # (teacher 0/62 held). Without it a held seat is pulled closed in one go (0 detector triggers, 0 recoveries) and a free
+  # seat is withdrawn only by the observable fall detector; expert-only probes hook_cnt_never_64 / _64b: 54/64, 46/64,
+  # equal to the early-release expert on the same cohorts.
+  hook_release_deg: 200
+  # v10: engage -> push within 6 mm of the hook point and no push -> engage fallback (tcp_hook_expert.hook_push_radius).
+  # tcp_hook_dagger_v9 timeouts sat at the hook point with the expert in engage for 400-800 steps (hook_diag v9_best,
+  # v9_r21). Expert-only probes hook_pr06_64 / hook_pr06_64b_r2: 54/64, 44/64 (vs 54/64, 46/64 without it).
+  hook_push_radius: 0.006

@@ -1,0 +1,42 @@
+[project]
+name = "toilet-seat-rl"
+version = "0.1.0"
+description = "Depth-only seat closing on the measured 2026-10-19 stall"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+  "mani-skill==3.0.1",
+  "sapien==3.0.3",
+  "torch==2.6.0",
+  "gymnasium==1.2.3",
+  "numpy==2.2.6",
+  "hydra-core==1.3.2",
+  "trimesh==5.1.1",
+  "coacd==1.0.14",
+  "fast-simplification==0.2.0",
+  "pytorch-kinematics==0.7.6",
+  "python-fcl==0.7.0.11",
+  "scipy",
+  "tyro",
+  "imageio[ffmpeg]",
+  "pillow",
+  "pytest",
+  "opencv-python-headless",
+  "shapely>=2.1.2",
+  "rtree>=1.4.1",
+  "matplotlib==3.10.9",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/toilet_seat_rl"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu124" }
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true

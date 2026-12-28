@@ -1,0 +1,21 @@
+# Full-task depth-only recurrent DAgger from the Codex TCP state teacher (round 12): every stall, both sides,
+# free/held 50/50, raised starts only (teacher domain, contact starts off). Longer beta schedule and replay than
+# tcp_student.yaml because a full episode spans ~20 iterations of 32 steps. Development only, not qualification.
+defaults:
+  - tcp_student
+  - _self_
+name: tcp_student_full_v1
+teacher: outputs/tcp_dagger7_full_unified_v1/best.pt
+seed: 41001
+physics_seed: 42001
+beta:
+  initial: 1.0
+  hold_iters: 50
+  decay_iters: 250
+training:
+  num_envs: 32
+  num_eval_envs: 32
+  steps_per_iter: 32
+  iters: 1500
+  keep_iters: 16
+  eval_freq: 50

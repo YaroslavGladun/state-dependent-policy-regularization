@@ -1,0 +1,63 @@
+# Fixed acceptance distribution, independent of training/curriculum overrides.
+randomize_physics: true
+base_xy_noise: 0.1
+base_yaw_noise: 15.0
+qpos_noise: 0.05
+hard_start_probability: 0.0
+seat_toilet_collision: true
+start_angle_noise: 2.0
+start_states:
+- sd_right
+qvel_obs: diff
+sd_allow_slam: true
+sd_closed_p: 0.0
+sd_preopen_p: 0.0
+sd_cx_max: 0.0
+sd_hinge_friction_scale: 1.0
+omega_weight: 0.0
+tip_speed_cap: 0.15
+tip_speed_limit: 0.2
+success_retreat: 0.05
+force_limit: 40.0
+force_weight: 1.0
+tool_clear_weight: 0.0
+tool_clear_margin: 0.025
+release_retreat_bonus: 0.0
+arm_stream:
+  randomize: true
+  goal_delay_range:
+  - 2
+  - 3
+  act_delay_range:
+  - 0.5
+  - 1.5
+  lag_T1_range:
+  - 0.035
+  - 0.055
+  gain_range:
+  - 0.85
+  - 1.1
+  nolag_p: 0.0
+physics:
+  mass_range:
+  - 0.7
+  - 1.5
+  hinge_friction_range:
+  - 0.0
+  - 0.02
+  hinge_damping_range:
+  - 0.005
+  - 0.08
+  dry_friction_range:
+  - 0.15
+  - 0.5
+  wet_friction_range:
+  - 0.1
+  - 0.25
+  wet_probability: 0.25
+  kinetic_ratio_range:
+  - 0.75
+  - 0.9
+  restitution_range:
+  - 0.0
+  - 0.05

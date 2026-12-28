@@ -1,0 +1,22 @@
+{
+  "frozen_unix": 1795712008.7614574,
+  "sha256": {
+    "configs/protocol.json": "08f00cda3544c828445ca89ebb52d9d5dd5e20893e6cbc86217bc2e96c4f3779",
+    "configs/environment.json": "a3b9f6dcb3b56de63d73817d7e603fad3913b8b8e0a456617934eb4761e5dd6f",
+    "src/collect_demos.py": "bda4e17155c1c443b0467c19a05af3a3f3b490366d6c9cd5ecba87167a13d24e",
+    "src/common.py": "69141b7a299811519ddfb6a88f89ecf6ff85c2cb82a1625f7a54c1381f51cc84",
+    "src/evaluate.py": "c574c4e2ce3fc764c03504bb98b43e63ac220b59115c0259388492e909dc74f2",
+    "src/models.py": "31b331a84175fca14bbbb861fb4b1a0634ee578ef193f6b07d2f025542d793b4",
+    "src/train_bc.py": "967eb3c46d837b3112f2fa0eebd0714ab26844f2d970b0ab2750225523443814",
+    "src/train_distill.py": "9b3d5c0db6dc25fb7fa286d7288756a9cc17462fba386716205b00906622ffd1",
+    "src/train_dit.py": "7274c7ae11210ab0129144800f6b016dfadac2867c3b4b13a8a9d6d03801a2ed",
+    "src/train_ppo.py": "e0e8def4682ebed6b51831171758ea33c327fdcb56d072f44db9fee63c0c909d",
+    "tests/test_science.py": "44cfd72ee674827850c3a74a1e57b984d69d532d9e81323a0b0c0b5cf772e46e",
+    "scripts/run_suite.py": "c116cd6dab3d3992dc904afd1379c1da3e0f8522c26c7e3345eee952797ae0a5",
+    "scripts/summarize.py": "64bf386fe0b427092229972554d6ce8b1d4f445b96657a6067987130404402e5",
+    "scripts/audit_dataset.py": "fade732367d4045ee49ae802d517be196df08cbce4e305a4cf9336c07e72f917",
+    "scripts/launch_when_ready.py": "63043cc5b69257fa30c0889c36e3fc557954c8477712bf20a8c92ea900771d61"
+  },
+  "selection": "fixed final checkpoints; no access to held-out test results during training",
+  "superseded_reason": "A stricter final preflight found raw-hash inequality and the auxiliary long PPO pilot found late KL stopping. No main run used this manifest. See protocol_amendments.json."
+}

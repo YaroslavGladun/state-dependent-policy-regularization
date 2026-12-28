@@ -1,0 +1,47 @@
+name: tcp_student_seed${seed}
+teacher: null
+checkpoint: null
+seed: 31001
+physics_seed: 32001
+device: cuda
+threads: 2
+fast_kinematics: true   # tcp_fast_kinematics: same FK/Jacobian as pytorch_kinematics, ~10x faster
+# Empty overrides inherit the teacher's training domain, including contact starts.
+# Full-task qualification must use an independent fixed benchmark evaluator.
+environment_overrides: {}
+model:
+  img_h: 120
+  img_w: 160
+  bands: 0.35-0.45,0.45-1.5
+  depth_noise: mix_v3_v4
+  hidden: 256
+  aux_dim: 0
+  aux_proprio: true
+beta:
+  initial: 1.0
+  hold_iters: 20
+  decay_iters: 60
+training:
+  num_envs: 32
+  num_eval_envs: 32
+  steps_per_iter: 32
+  iters: 160
+  keep_iters: 4
+  batch_chunks: 8
+  grad_steps: 40
+  burn_in: 8
+  lr: 0.0001
+  lr_min: 0.00001
+  eval_freq: 10
+  aux_weight: 0.0
+  async_eval: false       # true: evaluate in a second process (tcp_async_eval); training never waits
+evaluation:
+  seed: 331001
+  physics_seed: 341001
+  environment_overrides: {}
+hydra:
+  job:
+    chdir: false
+  output_subdir: null
+  run:
+    dir: .

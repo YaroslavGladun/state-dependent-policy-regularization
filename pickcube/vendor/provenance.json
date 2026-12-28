@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/mani-skill/ManiSkill",
+  "commit": "62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3",
+  "files": {
+    "ppo_reference.py": {
+      "url": "https://raw.githubusercontent.com/mani-skill/ManiSkill/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/examples/baselines/ppo/ppo.py",
+      "sha256": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0"
+    },
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/mani-skill/ManiSkill/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  }
+}

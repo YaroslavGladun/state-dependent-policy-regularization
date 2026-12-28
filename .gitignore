@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.log
+*.pt
+seat_closing/outputs/
+seat_closing/weights/
+seat_closing/third_party/*/assets/
+seat_closing/third_party/*/outputs/

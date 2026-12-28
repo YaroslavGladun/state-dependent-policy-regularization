@@ -1,0 +1,24 @@
+{
+  "frozen_unix": 1795730302.7006233,
+  "sha256": {
+    "configs/protocol.json": "60eb1aa08230ea2ddeb9d83a334b79616f49535686433d4162757283ee434cb4",
+    "configs/environment.json": "a3b9f6dcb3b56de63d73817d7e603fad3913b8b8e0a456617934eb4761e5dd6f",
+    "src/collect_demos.py": "bda4e17155c1c443b0467c19a05af3a3f3b490366d6c9cd5ecba87167a13d24e",
+    "src/common.py": "7411504745515581f0cd61288d643a324976e45336d465d3be19e3eaccda2fac",
+    "src/evaluate.py": "bc34ad66db8cc2e4881794c77120cd9bf41db997b06b64071e07b1cdd3f103ed",
+    "src/models.py": "31b331a84175fca14bbbb861fb4b1a0634ee578ef193f6b07d2f025542d793b4",
+    "src/train_bc.py": "967eb3c46d837b3112f2fa0eebd0714ab26844f2d970b0ab2750225523443814",
+    "src/train_distill.py": "9b3d5c0db6dc25fb7fa286d7288756a9cc17462fba386716205b00906622ffd1",
+    "src/train_dit.py": "7274c7ae11210ab0129144800f6b016dfadac2867c3b4b13a8a9d6d03801a2ed",
+    "src/train_ppo.py": "a3b25b39dccee7cc0e887c6dc892940269c6cf613a260bc5d4f19309fe877fd2",
+    "tests/test_science.py": "ec75938092e029b0e7a3332c4f44d91023d5f51e6821b4182eabd863a156ec96",
+    "scripts/run_suite.py": "7863550f074dca60de03c36a373a664b51ad41df822847852b43e9e1b6cd4a30",
+    "scripts/summarize.py": "31d49bf8646965201ae7d2964efb2944273d1479729712ce3ab33340dfd3a9e1",
+    "scripts/audit_dataset.py": "8954598317e146ebd206f52367678efd09d15a06451487260b9bb02588e67e91",
+    "scripts/launch_when_ready.py": "c09dcac4dec5be894d4181cf30703d1c6175bb2c735306b45612630ddff0bc72",
+    "scripts/freeze_protocol.py": "d8b383895831fc3ada3bc36aa2edb2f8000b0b906ed83611c4017e6fd5321cab",
+    "configs/protocol_amendments_v1_2.json": "08782f8229e35adadbdc05c64e37cb9e1832480cf8b1c36f0b1917310f1a0a0b"
+  },
+  "selection": "fixed final checkpoints; no tuning or selection using test outcomes",
+  "prior_series_correction_record": "configs/protocol_amendments_v1_2.json"
+}

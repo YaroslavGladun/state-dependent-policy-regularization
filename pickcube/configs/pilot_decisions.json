@@ -1,0 +1,129 @@
+{
+  "scope": "Technical/development pilots only; no primary test result has been accessed.",
+  "pilot_seed": 999,
+  "v1": {
+    "image_size": 64,
+    "dit": {
+      "complete": true,
+      "updates": 8000,
+      "development": {
+        "success_once": 0.0078125,
+        "success_at_end": 0.0078125
+      },
+      "wall_seconds": 159.5346076360438
+    },
+    "direct_bc": {
+      "complete": true,
+      "updates": 4000,
+      "development": {
+        "success_once": 0.0078125,
+        "success_at_end": 0.0078125
+      },
+      "wall_seconds": 78.76190428994596
+    }
+  },
+  "v2": {
+    "image_size": 128,
+    "demonstrations": 256,
+    "sampling": "first success + 5 hold steps",
+    "dit": {
+      "complete": true,
+      "updates": 20000,
+      "development": {
+        "success_once": 0.03125,
+        "success_at_end": 0.0
+      },
+      "wall_seconds": 1162.9991382639855
+    },
+    "direct_bc": {
+      "complete": true,
+      "updates": 20000,
+      "development": {
+        "success_once": 0.03125,
+        "success_at_end": 0.015625
+      },
+      "wall_seconds": 1111.374591100961
+    }
+  },
+  "evidence": [
+    "All 256 v2 episodes were audited; expert action reconstruction error is exactly 0.0.",
+    "An intermediate direct BC checkpoint succeeded on 23/64 seen initial episodes but had low development success, indicating a data coverage / closed-loop generalization concern; this is a diagnostic, not a scientific comparison.",
+    "Auxiliary expert achieved 127/128 development successes after 5.12M steps; it continues to its fixed 20.48M budget."
+  ],
+  "main_design_decisions": [
+    "128x128 depth, standard ManiSkill camera resolution.",
+    "4096 shared source demonstrations, with Gaussian behavior-action noise sigma 0.05 before first success; clean expert action labels and executed actions both retained.",
+    "Uniform per-episode training time up to first success plus 5 steps, retaining full raw 50-step episodes.",
+    "50,000 direct BC updates per seed, providing a source baseline and pretrained visual encoder.",
+    "DiT uses the same-seed frozen BC visual encoder and 50,000 diffusion updates. This source preparation cost is additional and explicitly reported.",
+    "All final fixed-budget checkpoints are tested; no outcome-dependent seed/checkpoint filtering and no expectation of a favorable result.",
+    "Three training seeds share the source expert/dataset; the seed variability is conditional on that shared preparation."
+  ],
+  "auxiliary_source_code": {
+    "vendor/source_expert_v1/common.py": "5f8e862c0f9bf20957c0bed4d4d0c2d7da97299c3b2ad5455a9e8af9beddc7c7",
+    "vendor/source_expert_v1/train_ppo.py": "90cb5d394655b0d3f2bb99a5f6f0a99b9ba278d69c44d0f1c482454720e147e1"
+  },
+  "final_preflight": {
+    "science_tests": "5 passed",
+    "data_audit": "256 clean and 64 noisy episodes, exact action reconstruction",
+    "kl_guard_smoke": {
+      "complete": true,
+      "env_steps": 128000,
+      "development": {
+        "success_once": 0.953125,
+        "success_at_end": 0.90625,
+        "return": 40.04715919494629
+      },
+      "wall_seconds": 13.358551369048655
+    },
+    "numerical_pairing": {
+      "max_absolute_difference": 8.493661880493164e-07,
+      "per_component_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        8.493661880493164e-07,
+        5.885958671569824e-07,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        8.493661880493164e-07,
+        5.960464477539062e-07,
+        0.0
+      ],
+      "numeric_mismatch_count": 223,
+      "bit_mismatch_count": 223
+    }
+  }
+}

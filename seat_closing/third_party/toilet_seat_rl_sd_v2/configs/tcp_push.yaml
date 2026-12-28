@@ -1,0 +1,48 @@
+defaults:
+  - base
+  - _self_
+name: tcp_push_seed${seed}
+checkpoint: null
+fast_kinematics: true   # tcp_fast_kinematics: same FK/Jacobian as pytorch_kinematics, ~10x faster
+async_eval: false       # true: evaluate in a second process (tcp_async_eval); training never waits
+env:
+  physics_seed: 11001
+  stalls: measured
+  collision_observations: true
+  start_states: [sd_right]
+  held_probability: 1.0
+  held_assignment: bernoulli
+  held_torque_ratio_range: [1.2, 2.5]
+  held_damping: 100000.0
+  reward_profile: success_probability
+  closing_potential_weight: 1.0
+  grab_potential_weight: 0.0
+  contact_fail_weight: 1.0
+  contact_library: outputs/tcp_demonstrations_measured_right_probe_v1/library.pt
+  contact_start_probability: 1.0
+  contact_angle_range: [5.0, 25.0]
+  time_cost_per_second: 0.001
+adapter: {}
+evaluation:
+  seed: 121001
+  physics_seed: 131001
+  contact_start_probability: 1.0
+  contact_angle_range: [5.0, 25.0]
+training:
+  anchor_checkpoint: null
+  anchor_coef: 0.0
+  num_envs: 256
+  num_eval_envs: 64
+  num_steps: 64
+  total_timesteps: 4194304
+  learning_rate: 0.0001
+  critic_learning_rate: 0.0003
+  num_minibatches: 16
+  update_epochs: 4
+  critic_update_epochs: 4
+  gamma: 1.0
+  gae_lambda: 0.95
+  target_kl: 0.02
+  eval_freq: 20
+  save_freq: 10
+  normalization_warmup_steps: 64

@@ -1,0 +1,23 @@
+checkpoint: null
+name: tcp_validation
+split: validation
+episodes: 1020
+batch_size: 510
+seed: 610101
+physics_seed: 620101
+# Student evaluation always selects one explicit noise profile; teachers ignore it.
+noise: v3
+# Only split=development may change the distribution or use contact starts.
+environment_overrides: {}
+contact_library: null
+contact_start_probability: 0.0
+contact_angle_range: [5.0, 25.0]
+defaults:
+- override hydra/job_logging: stdout
+- _self_
+hydra:
+  job:
+    chdir: false
+  output_subdir: null
+  run:
+    dir: .
